@@ -106,7 +106,7 @@ export default function ServicesPage() {
                                 <a href="https://x.com/Totalscope_" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
                                     <BsTwitter /> <span>x.com/Totalscope_</span>
                                 </a>
-                                <a href="https://t.me/lexioneth56" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+                                <a href="https://t.me/LexionETH" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
                                     <BsTelegram /> <span>@lexioneth56</span>
                                 </a>
                             </div>

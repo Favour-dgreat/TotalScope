@@ -4,15 +4,15 @@ import { motion, AnimatePresence, useInView, useMotionValue, useSpring, useTrans
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import { MdOutlineStars, MdLaunch } from "react-icons/md";
-import { 
-    BsArrowUpRightCircle, 
-    BsCodeSlash, 
-    BsPeopleFill, 
-    BsBriefcaseFill, 
-    BsMegaphoneFill, 
-    BsChatDots, 
-    BsShieldLock, 
-    BsCpu, 
+import {
+    BsArrowUpRightCircle,
+    BsCodeSlash,
+    BsPeopleFill,
+    BsBriefcaseFill,
+    BsMegaphoneFill,
+    BsChatDots,
+    BsShieldLock,
+    BsCpu,
     BsGlobe,
     BsTwitterX,
     BsTelegram,
@@ -34,7 +34,7 @@ const CountingNumber = ({ value, prefix = "", suffix = "" }: { value: number, pr
         duration: 2000
     });
 
-    const displayValue = useTransform(springValue, (latest) => 
+    const displayValue = useTransform(springValue, (latest) =>
         `${prefix}${Math.floor(latest)}${suffix}`
     );
 
@@ -224,12 +224,12 @@ const HomePage = () => {
             {/* HERO SECTION */}
             <section className={styles.heroSection}>
                 <div className={styles.heroBackground}>
-                    <video 
+                    <video
                         ref={videoRef}
-                        autoPlay 
-                        muted 
-                        loop 
-                        playsInline 
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
                         className={styles.bgVideo}
                         preload="auto"
                     >
@@ -238,8 +238,8 @@ const HomePage = () => {
                     <div className={styles.gradientGlow}></div>
                     <div className={styles.gridOverlay}></div>
                 </div>
-                
-                <motion.div 
+
+                <motion.div
                     className={styles.heroContainer}
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -249,18 +249,18 @@ const HomePage = () => {
                         <MdOutlineStars className={styles.badgeIcon} />
                         <span>Building with Precision</span>
                     </div>
-                    
+
                     <h1 className={styles.heroTitle}>
                         Your Full-Stack Partner for <br />
                         <span className={styles.purpleGradientText}>Web3 & Tech.</span>
                     </h1>
-                    
+
                     <p className={styles.heroSubtitle}>
                         An agency that lets our clients focus on their products while we handle community growth, marketing, launch and post-launch support, with the added ability to develop products from the ground up when needed.
                     </p>
-                    
-                    <motion.button 
-                        className={styles.primaryButton} 
+
+                    <motion.button
+                        className={styles.primaryButton}
                         onClick={scrollToContact}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
@@ -271,19 +271,19 @@ const HomePage = () => {
 
                 {/* Decorative floating elements */}
                 <div className={styles.floatingObjects}>
-                    <motion.div 
+                    <motion.div
                         className={styles.object1}
                         animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
                         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                     ></motion.div>
-                    <motion.div 
+                    <motion.div
                         className={styles.object2}
                         animate={{ y: [0, 20, 0], rotate: [0, -5, 0] }}
                         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
                     ></motion.div>
                 </div>
             </section>
-             {/* WHY TOTALSCOPE */}
+            {/* WHY TOTALSCOPE */}
             <section className={styles.whySection}>
                 <div className={styles.container}>
                     <div className={styles.whyContent}>
@@ -303,7 +303,7 @@ const HomePage = () => {
                     </div>
                 </div>
             </section>
-{/* ACHIEVEMENTS */}
+            {/* ACHIEVEMENTS */}
             <section className={styles.achievementsSection}>
                 <div className={styles.container}>
                     <motion.div className={styles.achievementContent} {...fadeInUp}>
@@ -312,7 +312,7 @@ const HomePage = () => {
                         <p className={styles.achievementSubtitle}>
                             TotalScope powers end-to-end digital growth for Web3 brands and tech products ..cutting execution time while delivering sharp, high-conversion experiences that move the needle.
                         </p>
-                        
+
                         <div className={styles.achievementGrid}>
                             {achievements.map((a, index) => (
                                 <motion.div
@@ -334,7 +334,7 @@ const HomePage = () => {
                     </motion.div>
                 </div>
             </section>
-            
+
 
             {/* SERVICES SECTION */}
             <section className={styles.servicesSection}>
@@ -409,8 +409,8 @@ const HomePage = () => {
 
                     <div className={styles.testimonialGrid}>
                         {testimonials.map((t, index) => (
-                            <motion.div 
-                                key={index} 
+                            <motion.div
+                                key={index}
                                 className={styles.testimonialCard}
                                 onMouseMove={trackSpotlight}
                                 {...fadeInUp}
@@ -469,7 +469,7 @@ const HomePage = () => {
                     </div>
 
                     <motion.div className={styles.powWrap} {...fadeInUp}>
-                        <a href="https://t.me/lexioneth56" target="_blank" rel="noopener noreferrer" className={styles.powNote}>
+                        <a href="https://t.me/LexionETH" target="_blank" rel="noopener noreferrer" className={styles.powNote}>
                             <span className={styles.powDot}></span>
                             <strong>POW:</strong> Proof of work available on request
                             <BsArrowUpRightCircle />
@@ -486,20 +486,20 @@ const HomePage = () => {
                         <div className={styles.contactContent}>
                             <h2 className={styles.contactTitle}>Ready to Scale?</h2>
                             <p className={styles.contactSubtitle}>Let's handle your project with Precision.</p>
-                            
+
                             <div className={styles.contactLinks}>
                                 <a href="https://x.com/Totalscope_" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
                                     <BsTwitterX /> <span>x.com/Totalscope_</span>
                                 </a>
-                                <a href="https://t.me/lexioneth56" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+                                <a href="https://t.me/LexionETH" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
                                     <BsTelegram /> <span>@lexioneth56</span>
                                 </a>
                             </div>
                         </div>
-                        
+
                         <div className={styles.contactAction}>
                             <motion.a
-                                href="https://t.me/lexioneth56"
+                                href="https://www.t.me/LexionETH"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={styles.contactBtn}

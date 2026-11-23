@@ -241,7 +241,7 @@ export default function AboutPage() {
                             <a href="https://x.com/Totalscope_" target="_blank" rel="noopener noreferrer" className={styles.ctaSocialLink}>
                                 <BsTwitter /> <span>x.com/Totalscope_</span>
                             </a>
-                            <a href="https://t.me/lexioneth56" target="_blank" rel="noopener noreferrer" className={styles.ctaSocialLink}>
+                            <a href="https://t.me/LexionETH" target="_blank" rel="noopener noreferrer" className={styles.ctaSocialLink}>
                                 <BsTelegram /> <span>@lexioneth56</span>
                             </a>
                         </div>
