@@ -2,36 +2,70 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import style from "./Navbar.module.css";
 import { BsArrowUpRightCircle } from "react-icons/bs";
 
+type NavItem = { label: string; path: string; section?: string };
+
+// Each item scrolls to that section id on the homepage.
+const navItems: NavItem[] = [
+  { label: "Home", path: "/", section: "home" },
+  { label: "Services", path: "/#services", section: "services" },
+  { label: "Clients", path: "/#clients", section: "clients" },
+  { label: "Testimonials", path: "/#testimonials", section: "testimonials" },
+  { label: "Our Flex", path: "/#flex", section: "flex" },
+];
+
+const sectionIds = navItems.filter((i) => i.section).map((i) => i.section as string);
+
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const pathname = usePathname();
+  const onHome = pathname === "/";
 
-  const navItems = [
-    { label: "Home", path: "/" },
-    { label: "Services", path: "/services" },
-    { label: "About Us", path: "/about" },
-    { label: "Blog", path: "/blog" }
-  ];
+  // Highlight the homepage section currently in view
+  useEffect(() => {
+    if (!onHome) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [onHome]);
 
   const scrollToSection = (id: string) => {
-    if (pathname === "/") {
-      const element = document.getElementById(id);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
+    if (onHome) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     } else {
-      // If not on home, we can link back or let the user navigate
       window.location.href = `/#${id}`;
     }
   };
 
+  const handleNavClick = (e: React.MouseEvent, item: NavItem) => {
+    setIsMobileMenuOpen(false);
+    if (item.section && onHome) {
+      e.preventDefault();
+      scrollToSection(item.section);
+      history.replaceState(null, "", item.section === "home" ? "/" : `/#${item.section}`);
+    }
+  };
+
+  const isActive = (item: NavItem) =>
+    item.section ? onHome && activeSection === item.section : pathname === item.path;
+
   return (
     <div className={style.navbar}>
-      <Link href="/">
+      <Link href="/" onClick={(e) => handleNavClick(e, navItems[0])}>
         <Image
           src="/images/totalscopelogo.png"
           alt="TotalScope"
@@ -44,21 +78,20 @@ const Navbar = () => {
       {/* Desktop Navigation */}
       <nav className={style.navbarItems}>
         {navItems.map((item) => (
-          <Link key={item.label} href={item.path} passHref legacyBehavior>
-            <motion.a
-              whileHover={{ scale: 1.1 }}
-              transition={{ type: "spring", stiffness: 300 }}
-              className={pathname === item.path ? style.active : ""}
-            >
-              {item.label}
-            </motion.a>
+          <Link
+            key={item.label}
+            href={item.path}
+            onClick={(e) => handleNavClick(e, item)}
+            className={`${style.navLink} ${isActive(item) ? style.active : ""}`}
+          >
+            {item.label}
           </Link>
         ))}
       </nav>
 
       <motion.button
         className={style.hireButton}
-        onClick={() => window.open("https://t.me/LexionETH", "_blank")}
+        onClick={() => scrollToSection("contact")}
         whileTap={{ scale: 0.9 }}
         whileHover={{ scale: 1.1 }}
       >
@@ -88,9 +121,9 @@ const Navbar = () => {
             transition={{ type: "tween", duration: 0.4, ease: "circOut" }}
           >
             {navItems.map((item) => (
-              <Link key={item.label} href={item.path} onClick={() => setIsMobileMenuOpen(false)}>
+              <Link key={item.label} href={item.path} onClick={(e) => handleNavClick(e, item)}>
                 <motion.span
-                  className={`${style.mobileLink} ${pathname === item.path ? style.active : ""}`}
+                  className={`${style.mobileLink} ${isActive(item) ? style.active : ""}`}
                   whileHover={{ scale: 1.1, color: "#4400ff" }}
                 >
                   {item.label}

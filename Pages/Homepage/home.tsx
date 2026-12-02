@@ -61,6 +61,13 @@ const HomePage = () => {
     const videoRef = useRef<HTMLVideoElement>(null);
 
     useEffect(() => {
+        const id = window.location.hash.slice(1);
+        if (id) {
+            setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 300);
+        }
+    }, []);
+
+    useEffect(() => {
         if (videoRef.current) {
             videoRef.current.play().catch(error => {
                 console.error("Autoplay was prevented:", error);
@@ -222,7 +229,7 @@ const HomePage = () => {
             <Navbar />
 
             {/* HERO SECTION */}
-            <section className={styles.heroSection}>
+            <section id="home" className={styles.heroSection}>
                 <div className={styles.heroBackground}>
                     <video
                         ref={videoRef}
@@ -337,7 +344,7 @@ const HomePage = () => {
 
 
             {/* SERVICES SECTION */}
-            <section className={styles.servicesSection}>
+            <section id="services" className={styles.servicesSection}>
                 <div className={styles.container}>
                     <motion.div className={styles.sectionHeader} {...fadeInUp}>
                         <div className={styles.sectionBadge}>SERVICES</div>
@@ -376,7 +383,7 @@ const HomePage = () => {
             </section>
 
             {/* KEY CLIENTS */}
-            <section className={styles.partnersSection}>
+            <section id="clients" className={styles.partnersSection}>
                 <div className={styles.container}>
                     <motion.div className={styles.sectionHeader} {...fadeInUp}>
                         <div className={styles.sectionBadge}>KEY CLIENTS</div>
@@ -400,7 +407,7 @@ const HomePage = () => {
             </section>
 
             {/* TESTIMONIALS */}
-            <section className={styles.testimonialsSection}>
+            <section id="testimonials" className={styles.testimonialsSection}>
                 <div className={styles.container}>
                     <motion.div className={styles.sectionHeader} {...fadeInUp}>
                         <div className={styles.sectionBadge}>CLIENT TESTIMONIALS</div>
@@ -432,7 +439,7 @@ const HomePage = () => {
             </section>
 
             {/* OUR FLEX */}
-            <section className={styles.flexSection}>
+            <section id="flex" className={styles.flexSection}>
                 <div className={styles.container}>
                     <motion.div className={styles.sectionHeader} {...fadeInUp}>
                         <div className={styles.sectionBadge}>OUR FLEX</div>

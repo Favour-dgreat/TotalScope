@@ -23,7 +23,7 @@
 
 .navbarItems {
   display: flex;
-  gap: 3rem;
+  gap: 2.25rem;
   padding: 0.8rem 2.5rem;
   color: #fff;
   font-weight: 500;
@@ -43,6 +43,35 @@
 
 .navbarItems a:hover {
   opacity: 1;
+}
+
+.navLink {
+  position: relative;
+  white-space: nowrap;
+}
+
+.navLink.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #C026D3;
+  box-shadow: 0 0 8px #C026D3;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .navbar {
+    padding: 1.2rem 3rem;
+  }
+
+  .navbarItems {
+    gap: 1.75rem;
+    padding: 0.8rem 1.75rem;
+  }
 }
 
 .active {
